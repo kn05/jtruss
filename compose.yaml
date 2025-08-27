@@ -1,0 +1,22 @@
+services:
+  jtruss-backend:
+    container_name: jtruss-backend
+    build:
+      context: ./backend
+    restart: unless-stopped
+    networks:
+      - servicenet
+
+  jtruss-frontend:
+    container_name: jtruss-frontend
+    build:
+      context: ./frontend
+    ports:
+      - "5173:5173"
+    restart: unless-stopped
+    networks:
+      - servicenet
+
+networks:
+  servicenet:
+    external: true
